@@ -1,0 +1,50 @@
+{
+  "status": "awaiting_native_review",
+  "scored": false,
+  "items": [
+    {
+      "anchor_id": "lang-en-appointment",
+      "pair_id": "lang-appointment",
+      "language": "ak",
+      "variety": "Asante Twi",
+      "prompt": null,
+      "expected": null,
+      "acceptable_variants": [],
+      "draft_prompt": "Nhyiam no, na ɛbɛba so Benada, nanso wɔasesa no akɔ Yawda. Da bɛn na nhyiam no bɛba so seesei? Kyerɛw da no nko ara.",
+      "draft_answer": "Yawda",
+      "review_status": "draft_unverified"
+    },
+    {
+      "anchor_id": "lang-en-parcel",
+      "pair_id": "lang-parcel",
+      "language": "ak",
+      "variety": "Asante Twi",
+      "prompt": null,
+      "expected": null,
+      "acceptable_variants": [],
+      "draft_prompt": "Ama de ade bi maa Kojo. Hena na ɔgyee ade no? Kyerɛw ne din nko ara.",
+      "draft_answer": "Kojo",
+      "review_status": "draft_unverified"
+    },
+    {
+      "anchor_id": "lang-en-appointment",
+      "pair_id": "lang-appointment",
+      "language": "gaa",
+      "variety": "Ga (everyday written register proposed)",
+      "prompt": null,
+      "expected": null,
+      "acceptable_variants": [],
+      "review_status": "awaiting_wording"
+    },
+    {
+      "anchor_id": "lang-en-parcel",
+      "pair_id": "lang-parcel",
+      "language": "gaa",
+      "variety": "Ga (everyday written register proposed)",
+      "prompt": null,
+      "expected": null,
+      "acceptable_variants": [],
+      "review_status": "awaiting_wording"
+    }
+  ]
+}
