@@ -1,10 +1,10 @@
-"""Regenerate original benchmark graphics; no fonts or external data needed."""
+"""Render evaluation stimuli into a caller-specified directory."""
 
+import argparse
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parent / "images"
 SIZE = (384, 288)
 INK = "#20314a"
 PAPER = "#ffffff"
@@ -13,10 +13,11 @@ BLUE = "#2164b8"
 GREEN = "#278740"
 
 
-def save(name, render):
+def save(path, render):
     im = Image.new("RGB", SIZE, PAPER)
     render(ImageDraw.Draw(im))
-    im.save(OUT / name, format="PNG", compress_level=9)
+    with path.open("xb") as target:
+        im.save(target, format="PNG", compress_level=9)
 
 
 def count_draw(draw):
@@ -40,11 +41,24 @@ def spatial_draw(draw, circle_left):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    save("count.png", count_draw)
-    save("bars.png", bars_draw)
-    save("left.png", lambda draw: spatial_draw(draw, True))
-    save("right.png", lambda draw: spatial_draw(draw, False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, required=True)
+    args = parser.parse_args()
+    fixtures = {
+        "count.png": count_draw,
+        "bars.png": bars_draw,
+        "left.png": lambda draw: spatial_draw(draw, True),
+        "right.png": lambda draw: spatial_draw(draw, False),
+    }
+    try:
+        args.out_dir.mkdir(parents=True, exist_ok=True)
+        for name in fixtures:
+            if (args.out_dir / name).exists():
+                raise FileExistsError(f"Refusing to overwrite {args.out_dir / name}")
+        for name, render in fixtures.items():
+            save(args.out_dir / name, render)
+    except OSError as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

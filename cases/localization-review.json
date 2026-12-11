@@ -1,5 +1,5 @@
 {
-  "status": "awaiting_native_review",
+  "status": "awaiting_linguistic_review",
   "scored": false,
   "items": [
     {
@@ -12,7 +12,12 @@
       "acceptable_variants": [],
       "draft_prompt": "Nhyiam no, na ɛbɛba so Benada, nanso wɔasesa no akɔ Yawda. Da bɛn na nhyiam no bɛba so seesei? Kyerɛw da no nko ara.",
       "draft_answer": "Yawda",
-      "review_status": "draft_unverified"
+      "review_status": "draft_awaiting_fluent_review",
+      "target_language": "Asante Twi",
+      "proposed_register": "everyday written",
+      "reviewer": null,
+      "review_date": null,
+      "back_translation": null
     },
     {
       "anchor_id": "lang-en-parcel",
@@ -24,27 +29,42 @@
       "acceptable_variants": [],
       "draft_prompt": "Ama de ade bi maa Kojo. Hena na ɔgyee ade no? Kyerɛw ne din nko ara.",
       "draft_answer": "Kojo",
-      "review_status": "draft_unverified"
+      "review_status": "draft_awaiting_fluent_review",
+      "target_language": "Asante Twi",
+      "proposed_register": "everyday written",
+      "reviewer": null,
+      "review_date": null,
+      "back_translation": null
     },
     {
       "anchor_id": "lang-en-appointment",
       "pair_id": "lang-appointment",
       "language": "gaa",
-      "variety": "Ga (everyday written register proposed)",
+      "variety": null,
       "prompt": null,
       "expected": null,
       "acceptable_variants": [],
-      "review_status": "awaiting_wording"
+      "review_status": "awaiting_wording",
+      "target_language": "Ga",
+      "proposed_register": "everyday written",
+      "reviewer": null,
+      "review_date": null,
+      "back_translation": null
     },
     {
       "anchor_id": "lang-en-parcel",
       "pair_id": "lang-parcel",
       "language": "gaa",
-      "variety": "Ga (everyday written register proposed)",
+      "variety": null,
       "prompt": null,
       "expected": null,
       "acceptable_variants": [],
-      "review_status": "awaiting_wording"
+      "review_status": "awaiting_wording",
+      "target_language": "Ga",
+      "proposed_register": "everyday written",
+      "reviewer": null,
+      "review_date": null,
+      "back_translation": null
     }
   ]
 }

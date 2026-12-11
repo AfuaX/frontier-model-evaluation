@@ -25,10 +25,11 @@ class HFBackend:
                             machine=platform.machine())
 
     def answer(self, messages, image, max_tokens):
-        from PIL import Image
         kwargs = dict(add_generation_prompt=True, tokenize=True, return_dict=True,
                       return_tensors='pt')
         if self.vision:
+            from PIL import Image
+
             rendered = []
             for i, turn in enumerate(messages):
                 content = [{'type': 'text', 'text': turn['content']}]

@@ -22,6 +22,9 @@ class Scoring(unittest.TestCase):
         self.assertTrue(grade(" E\u0301 ", {"kind": "exact", "expected": "é"})[0])
         self.assertFalse(grade("e", {"kind": "exact", "expected": "é"})[0])
 
+    def test_json_rejects_nonstandard_nonfinite_constants(self):
+        self.assertFalse(grade('[NaN, Infinity]', {'kind': 'json', 'expected': [None, None]})[0])
+
     def test_structured_contract(self):
         rule = {"kind": "json", "expected": {"valid": True, "count": 1}}
         self.assertTrue(grade('{"count":1,"valid":true}', rule)[0])
@@ -34,7 +37,7 @@ class Runner(unittest.TestCase):
         cases, images, digest = load_suite(ROOT / 'cases/suite.json', ROOT)
         self.assertEqual(sum(case['language'] == 'en' for case in cases), 22)
         self.assertEqual(len(images), 4)
-        self.assertEqual(len(digest), 64)
+        self.assertEqual(digest, json.loads((ROOT / 'runs/qwen-05b.json').read_text())['metadata']['suite_sha256'])
 
     def test_reject_outside_image(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -71,7 +74,7 @@ class Runner(unittest.TestCase):
 
 class Regression(unittest.TestCase):
     def setUp(self):
-        self.base = {'metadata': {'model_id':'test only','backend':'test','revision':'a',
+        self.base = {'metadata': {'model_id':'test only','backend':'test','revision':'a','capability':'text',
                     'suite_sha256':'h','settings':{},'runtime':{}},
                     'results':[{'case_id':'001','status':'pass','response':'B'},
                                {'case_id':'002','status':'pass','response':'B'}]}
@@ -83,6 +86,19 @@ class Regression(unittest.TestCase):
         candidate['results'][1].update(status='error', response=None)
         self.assertEqual(compare(self.base, candidate)['counts'],
                          {'regression':1,'coverage_change':1})
+
+    def test_response_drift_without_score_change(self):
+        candidate = copy.deepcopy(self.base)
+        candidate['results'][0]['response'] = 'b'
+        report = compare(self.base, candidate)
+        self.assertEqual(report['counts'], {'response_drift': 1, 'unchanged': 1})
+        self.assertEqual(report['changes'][0]['case_id'], '001')
+
+    def test_input_difference_cannot_masquerade_as_model_drift(self):
+        candidate = copy.deepcopy(self.base)
+        candidate['results'][0]['image'] = 'changed.png'
+        with self.assertRaisesRegex(ValueError, 'image changed'):
+            compare(self.base, candidate)
 
     def test_suite_mismatch_is_not_regression(self):
         candidate = copy.deepcopy(self.base)
