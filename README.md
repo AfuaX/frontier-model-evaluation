@@ -1,6 +1,6 @@
 # Frontier Model Evaluation Lab
 
-**A reproducible model-behavior evaluation portfolio by Nancy Forson.** A Python harness for testing small, observable model behaviors, keeping the raw evidence, and detecting what changed. “Frontier” is the lab name, not a claim that the initial checkpoints are frontier-class.
+A Python harness for testing small, observable model behaviors, keeping the raw evidence, and detecting what changed. “Frontier” is the lab name, not a claim that the initial checkpoints are frontier-class.
 
 ## What is tested
 
